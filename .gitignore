@@ -1,0 +1,14 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Maven / Gradle (caso use)
+target/
+build/
+.gradle/
+
+# Sistema
+.DS_Store

@@ -3,8 +3,8 @@ package br.com.alura.screenmatch.models;
 import br.com.alura.screenmatch.service.Classificavel;
 
 public class Filme extends Titulo implements Classificavel {
-    private String diretor;
 
+    private String diretor;
 
     public String getDiretor() {
         return diretor;
@@ -18,6 +18,9 @@ public class Filme extends Titulo implements Classificavel {
     public int getClassificacao() {
         return (int) pegaMedia() / 2;
     }
+
+    @Override
+    public String toString() {
+        return "Filme: " + this.getNome() + " (" + this.getAnoLancamento() + ")";
+    }
 }
-
-

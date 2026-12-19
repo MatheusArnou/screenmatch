@@ -4,6 +4,8 @@ import br.com.alura.screenmatch.models.Serie;
 import br.com.alura.screenmatch.service.CalcularTempo;
 import br.com.alura.screenmatch.service.FiltroRecomendacao;
 
+import java.util.ArrayList;
+
 public class Principal {
     public static void main(String[] args) {
 
@@ -18,6 +20,21 @@ public class Principal {
         meuFilme.avalia(10);
         meuFilme.avalia(9);
 
+        Filme outroFilme = new Filme();
+        outroFilme.setNome("Avatar");
+        outroFilme.setAnoLancamento(2023);
+        outroFilme.setDuracaoMinutos(210);
+        outroFilme.exibirFicha();
+        outroFilme.avalia(7);
+        outroFilme.avalia(7);
+        outroFilme.avalia(5);
+        System.out.printf("Nota: %.2f%n", outroFilme.pegaMedia());
+        System.out.println("Soma das avaliações: " + outroFilme.getSomaAvaliacoes());
+        System.out.println("Total de avaliações: " + outroFilme.getTotalAvaliacoes());
+
+        outroFilme.calcularTempo();
+
+        System.out.println("");
         System.out.printf("Nota: %.2f%n", meuFilme.pegaMedia());
         System.out.println("Soma das avaliações: " + meuFilme.getSomaAvaliacoes());
         System.out.println("Total de avaliações: " + meuFilme.getTotalAvaliacoes());
@@ -43,6 +60,7 @@ public class Principal {
 
         calcularTempo.inclui(meuFilme);
         calcularTempo.inclui(serie);
+        calcularTempo.inclui(outroFilme);
 
         calcularTempo.exibirTempoTotal();
 
@@ -54,5 +72,14 @@ public class Principal {
         ep.setSerie(serie);
         ep.setTotalVisualizacoes(300);
         filtro.filtro(ep);
+
+        filtro.filtro(outroFilme);
+
+        ArrayList<Filme> listaFimes = new ArrayList<>();
+        listaFimes.add(meuFilme);
+        listaFimes.add(outroFilme);
+        System.out.println("Tamanho da lista " + listaFimes.size());
+        System.out.println("Primeiro filme " + listaFimes.get(0).getNome());
+        System.out.println("toString " + listaFimes.get(0).toString());
     }
 }

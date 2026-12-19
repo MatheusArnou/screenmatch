@@ -67,21 +67,21 @@ public class PrincipalLista {
 
 
         //usando Hash e HashMap
-
-        Map<Integer, String> usandoHash = new HashMap<>();
-        usandoHash.put(1,"meuFilme");
-        usandoHash.put(2,"outroFilme");
-        usandoHash.put(3,"filmeMatheus");
-        usandoHash.put(4,"serie");
-        usandoHash.put(4,"outraSerie");
-
-        //acessando valores
-        //int v = usandoHash.get(outraSerie);
-
-        for (Integer chave : usandoHash.keySet()){
-            System.out.println("Chave: " + chave);
-            System.out.println("Valor: " + usandoHash.get(chave));
-        }
+//
+//        Map<Integer, String> usandoHash = new HashMap<>();
+//        usandoHash.put(1,"meuFilme");
+//        usandoHash.put(2,"outroFilme");
+//        usandoHash.put(3,"filmeMatheus");
+//        usandoHash.put(4,"serie");
+//        usandoHash.put(4,"outraSerie");
+//
+//        //acessando valores
+//        //int v = usandoHash.get(outraSerie);
+//
+//        for (Integer chave : usandoHash.keySet()){
+//            System.out.println("Chave: " + chave);
+//            System.out.println("Valor: " + usandoHash.get(chave));
+//        }
 
 
 

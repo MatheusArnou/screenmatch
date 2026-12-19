@@ -1,12 +1,17 @@
 package br.com.alura.screenmatch.models;
 
-public class Titulo {
+public class Titulo implements Comparable<Titulo>{
     private String nome;
     private int anoLancamento;
     private boolean incluidoPlano;
     private int totalAvaliacoes;
     private int duracaoMinutos;
     private double somaAvaliacoes;
+
+    public Titulo(String nome, int anoLancamento) {
+        this.nome = nome;
+        this.anoLancamento = anoLancamento;
+    }
 
     public void exibirFicha() {
         System.out.println(nome);
@@ -84,4 +89,8 @@ public class Titulo {
     }
 
 
+    @Override
+    public int compareTo(Titulo o) {
+        return this.getNome().compareTo(o.getNome());
+    }
 }

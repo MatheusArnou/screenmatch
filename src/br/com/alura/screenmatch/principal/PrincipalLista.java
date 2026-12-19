@@ -5,6 +5,7 @@ import br.com.alura.screenmatch.models.Serie;
 import br.com.alura.screenmatch.models.Titulo;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class PrincipalLista {
     public static void main(String[] args) {
@@ -34,6 +35,32 @@ public class PrincipalLista {
 
         //nomes.forEach(nome -> System.out.println(nome));
         //nomes.forEach(System.out::println);
+
+        ArrayList<String> buscaArtistas = new ArrayList<>();
+        buscaArtistas.add("Will Smith");
+        buscaArtistas.add("Scarlett Johansson");
+        buscaArtistas.add("Leonardo DiCaprio");
+        buscaArtistas.add("Margot Robbie");
+        buscaArtistas.add("Dwayne Johnson");
+        buscaArtistas.add("Tom Hanks");
+        buscaArtistas.add("Zendaya");
+        buscaArtistas.add("Keanu Reeves");
+        buscaArtistas.add("Emma Stone");
+        buscaArtistas.add("Brad Pitt");
+        buscaArtistas.add("Anne Hathaway");
+        buscaArtistas.add("Robert Downey Jr.");
+        buscaArtistas.add("Viola Davis");
+        buscaArtistas.add("Wagner Moura");
+        buscaArtistas.add("Fernanda Montenegro");
+        System.out.println(buscaArtistas);
+
+        Collections.sort(buscaArtistas);
+        System.out.println("Depois de organizado: ");
+        System.out.println(buscaArtistas);
+
+        System.out.println("Ordenação de objetos");
+        Collections.sort(list);
+        System.out.println(list);
 
 
     }

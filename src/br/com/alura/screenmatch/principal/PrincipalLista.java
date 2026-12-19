@@ -4,8 +4,7 @@ import br.com.alura.screenmatch.models.Filme;
 import br.com.alura.screenmatch.models.Serie;
 import br.com.alura.screenmatch.models.Titulo;
 
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.*;
 
 public class PrincipalLista {
     public static void main(String[] args) {
@@ -36,7 +35,7 @@ public class PrincipalLista {
         //nomes.forEach(nome -> System.out.println(nome));
         //nomes.forEach(System.out::println);
 
-        ArrayList<String> buscaArtistas = new ArrayList<>();
+        List<String> buscaArtistas = new ArrayList<>();
         buscaArtistas.add("Will Smith");
         buscaArtistas.add("Scarlett Johansson");
         buscaArtistas.add("Leonardo DiCaprio");
@@ -61,6 +60,30 @@ public class PrincipalLista {
         System.out.println("Ordenação de objetos");
         Collections.sort(list);
         System.out.println(list);
+
+        System.out.println("Organizando por data de lançamento");
+        list.sort(Comparator.comparing(Titulo::getAnoLancamento));
+        System.out.println(list);
+
+
+        //usando Hash e HashMap
+
+        Map<Integer, String> usandoHash = new HashMap<>();
+        usandoHash.put(1,"meuFilme");
+        usandoHash.put(2,"outroFilme");
+        usandoHash.put(3,"filmeMatheus");
+        usandoHash.put(4,"serie");
+        usandoHash.put(4,"outraSerie");
+
+        //acessando valores
+        //int v = usandoHash.get(outraSerie);
+
+        for (Integer chave : usandoHash.keySet()){
+            System.out.println("Chave: " + chave);
+            System.out.println("Valor: " + usandoHash.get(chave));
+        }
+
+
 
 
     }

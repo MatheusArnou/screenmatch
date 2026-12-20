@@ -21,7 +21,8 @@ public class Titulo implements Comparable<Titulo>{
     public Titulo(TituloOmDb tOmDb) {
         this.nome=tOmDb.title();
         this.anoLancamento= Integer.valueOf(tOmDb.year());
-        this.duracaoMinutos= Integer.valueOf(tOmDb.runtime().split(" ")[0]);
+        this.duracaoMinutos = Integer.valueOf(tOmDb.runtime().substring(0,3));
+        //this.duracaoMinutos= Integer.valueOf(tOmDb.runtime().split(" ")[0]);
     }
 
     public void exibirFicha() {
@@ -101,7 +102,7 @@ public class Titulo implements Comparable<Titulo>{
 
     public void converterAno() {
         if (anoRecebido != null && anoRecebido.length() >= 4) {
-            anoLancamento = Integer.parseInt(anoRecebido.substring(0, 4));
+            anoLancamento = Integer.parseInt(anoRecebido.substring(0, 3));
         }
     }
 

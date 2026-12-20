@@ -48,7 +48,19 @@ public class PrincipalComBusca {
 
         TituloOmDb tOmDb = gson.fromJson(json, TituloOmDb.class);
         System.out.println(tOmDb);
-        Titulo t = new Titulo(tOmDb);
-        System.out.println(t);
+
+        //Com split
+        //System.out.println(t);
+
+        // tente criar um Titulo
+        try {
+            Titulo t = new Titulo(tOmDb);
+            System.out.println("Titulo convertido");
+            System.out.println(t);
+        } // tem erro? Exibe qual erro
+        catch (NumberFormatException e){
+            System.out.println("Aconteceu um erro");
+            System.out.println(e.getMessage());
+        }
     }
 }

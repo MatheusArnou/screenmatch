@@ -1,11 +1,12 @@
 package br.com.alura.screenmatch.models;
 
+import br.com.alura.screenmatch.excecao.ErroDeConversaoAnoExcepetion;
 import com.google.gson.annotations.SerializedName;
 
 public class Titulo implements Comparable<Titulo>{
-    @SerializedName("Title")
+    //@SerializedName("Title")
     private String nome;
-    @SerializedName("Year")
+    //@SerializedName("Year")
     private String anoRecebido;
     private int anoLancamento;
     private boolean incluidoPlano;
@@ -20,6 +21,9 @@ public class Titulo implements Comparable<Titulo>{
 
     public Titulo(TituloOmDb tOmDb) {
         this.nome=tOmDb.title();
+        if(tOmDb.year().length()>4){
+            throw new ErroDeConversaoAnoExcepetion("impossível converter o ano, formado não suportado.");
+        }
         this.anoLancamento= Integer.valueOf(tOmDb.year());
         this.duracaoMinutos = Integer.valueOf(tOmDb.runtime().substring(0,3));
         //this.duracaoMinutos= Integer.valueOf(tOmDb.runtime().split(" ")[0]);

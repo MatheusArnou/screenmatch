@@ -1,5 +1,6 @@
 package br.com.alura.screenmatch.principal;
 
+import br.com.alura.screenmatch.excecao.ErroDeConversaoAnoExcepetion;
 import br.com.alura.screenmatch.models.Titulo;
 import br.com.alura.screenmatch.models.TituloOmDb;
 import com.google.gson.FieldNamingPolicy;
@@ -21,45 +22,44 @@ public class PrincipalComBusca {
 
         System.out.println("Buscar: ");
         String busca = sc.nextLine().replace(" ", "+");
+        try {
+            HttpClient client = HttpClient.newHttpClient();
 
-        HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("https://www.omdbapi.com/?t=" + busca + "&apikey=" + api))
+                    .build();
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://www.omdbapi.com/?t=" + busca + "&apikey=" + api))
-                .build();
+            System.out.println(request);
 
-        System.out.println(request);
+            HttpResponse<String> response = client
+                    .sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                    .join();
 
-        HttpResponse<String> response = client
-                .sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .join();
+            String json = response.body();
 
-        String json = response.body();
+            System.out.println(json);
 
-        System.out.println(json);
+            Gson gson = new GsonBuilder()
+                    .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
 
-        Gson gson = new GsonBuilder()
-                .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
-
-        //Titulo t = gson.fromJson(json, Titulo.class);
+            //Titulo t = gson.fromJson(json, Titulo.class);
 //        Titulo t = gson.fromJson(json, Titulo.class);
 //        t.converterAno();
 //        System.out.println(t);
 
-        TituloOmDb tOmDb = gson.fromJson(json, TituloOmDb.class);
-        System.out.println(tOmDb);
+            TituloOmDb tOmDb = gson.fromJson(json, TituloOmDb.class);
+            System.out.println(tOmDb);
 
-        //Com split
-        //System.out.println(t);
+            //Com split
+            //System.out.println(t);
 
-        // tente criar um Titulo
-        try {
+            // tente criar um Titulo
+
             Titulo t = new Titulo(tOmDb);
             System.out.println("Titulo convertido");
             System.out.println(t);
         } // tem erro? Exibe qual erro
-        catch (NumberFormatException e){
-            System.out.println("Aconteceu um erro");
+        catch (ErroDeConversaoAnoExcepetion e){
             System.out.println(e.getMessage());
         }
     }

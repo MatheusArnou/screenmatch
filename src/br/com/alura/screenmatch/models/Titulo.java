@@ -1,7 +1,12 @@
 package br.com.alura.screenmatch.models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Titulo implements Comparable<Titulo>{
+    @SerializedName("Title")
     private String nome;
+    @SerializedName("Year")
+    private String anoRecebido;
     private int anoLancamento;
     private boolean incluidoPlano;
     private int totalAvaliacoes;
@@ -88,9 +93,20 @@ public class Titulo implements Comparable<Titulo>{
         this.somaAvaliacoes = somaAvaliacoes;
     }
 
+    public void converterAno() {
+        if (anoRecebido != null && anoRecebido.length() >= 4) {
+            anoLancamento = Integer.parseInt(anoRecebido.substring(0, 4));
+        }
+    }
+
 
     @Override
     public int compareTo(Titulo o) {
         return this.getNome().compareTo(o.getNome());
+    }
+
+    @Override
+    public String toString() {
+        return "nome='" + nome + '\'' + ", anoLancamento=" + anoLancamento + '}';
     }
 }

@@ -1,5 +1,7 @@
-
 package br.com.alura.screenmatch.principal;
+
+import br.com.alura.screenmatch.models.Titulo;
+import com.google.gson.Gson;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -19,19 +21,25 @@ public class PrincipalComBusca {
 
         HttpClient client = HttpClient.newHttpClient();
 
-        // Como chamar a requisição
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("https://www.omdbapi.com/?t=" + busca + "&apikey=" + api))
                 .build();
 
         System.out.println(request);
 
-        // Como devolver a requisição
-        client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .thenApply(HttpResponse::body)
-                .thenAccept(System.out::println)
+        HttpResponse<String> response = client
+                .sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .join();
 
-        sc.close();
+        String json = response.body();
+
+        System.out.println(json);
+
+        Gson gson = new Gson();
+
+        //Titulo t = gson.fromJson(json, Titulo.class);
+        Titulo t = gson.fromJson(json, Titulo.class);
+        t.converterAno();
+        System.out.println(t);
     }
 }

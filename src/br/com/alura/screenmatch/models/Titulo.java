@@ -18,6 +18,12 @@ public class Titulo implements Comparable<Titulo>{
         this.anoLancamento = anoLancamento;
     }
 
+    public Titulo(TituloOmDb tOmDb) {
+        this.nome=tOmDb.title();
+        this.anoLancamento= Integer.valueOf(tOmDb.year());
+        this.duracaoMinutos= Integer.valueOf(tOmDb.runtime().split(" ")[0]);
+    }
+
     public void exibirFicha() {
         System.out.println(nome);
         System.out.println(anoLancamento);
@@ -107,6 +113,6 @@ public class Titulo implements Comparable<Titulo>{
 
     @Override
     public String toString() {
-        return "nome='" + nome + '\'' + ", anoLancamento=" + anoLancamento + '}';
+        return "nome= " + nome + '\'' + ", anoLancamento= " + anoLancamento + ", duração " + duracaoMinutos;
     }
 }

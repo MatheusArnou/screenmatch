@@ -1,7 +1,10 @@
 package br.com.alura.screenmatch.principal;
 
 import br.com.alura.screenmatch.models.Titulo;
+import br.com.alura.screenmatch.models.TituloOmDb;
+import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -35,11 +38,17 @@ public class PrincipalComBusca {
 
         System.out.println(json);
 
-        Gson gson = new Gson();
+        Gson gson = new GsonBuilder()
+                .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
 
         //Titulo t = gson.fromJson(json, Titulo.class);
-        Titulo t = gson.fromJson(json, Titulo.class);
-        t.converterAno();
+//        Titulo t = gson.fromJson(json, Titulo.class);
+//        t.converterAno();
+//        System.out.println(t);
+
+        TituloOmDb tOmDb = gson.fromJson(json, TituloOmDb.class);
+        System.out.println(tOmDb);
+        Titulo t = new Titulo(tOmDb);
         System.out.println(t);
     }
 }
